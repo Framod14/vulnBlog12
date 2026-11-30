@@ -8,15 +8,25 @@ use App\Services\FinancialDataService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
+
 class AdminController extends Controller
 {
     public function dashboard()
 	{
-		return view("admin.dashboard");
+        //Controllo sull'accesso
+        if(!Auth::user()->isAdmin()){
+		    return back()->withMessage("Operation not permitted");
+        }
+        return view("admin.dashboard");
 	}
 
     public function articles()
     {
+        //Controllo sull'accesso
+        if(!Auth::user()->isAdmin()){
+		    return back()->withMessage("Operation not permitted");
+        }
+
         $users = User::latest()->get();
         $articles = Article::latest()->get();
         return view('admin.articles', compact('articles'));
@@ -30,9 +40,10 @@ class AdminController extends Controller
     
     public function toggleArticleStatus($id) {
         // SECURE
-        // if(!Auth::user()->isAdmin()){
-        //     return back()->withMessage("Operation not permitted");
-        // }
+        //Controllo sull'accesso
+        if(!Auth::user()->isAdmin()){
+            return back()->withMessage("Operation not permitted");
+        }
         
         $article = Article::find($id);
         $article->published = !$article->published;
@@ -43,14 +54,15 @@ class AdminController extends Controller
 	public function toggleUsersAdmin($id)
 	{
         // SECURE
-        // if(!Auth::user()->isAdmin()){
-        //     return back()->withMessage("Operation not permitted");
-        // }
+        //Controllo sull'accesso
+        if(!Auth::user()->isAdmin()){
+            return back()->withMessage("Operation not permitted");
+        }
         // UNSECURE
-		$user = User::find($id);
-        $user->is_admin = !$user->is_admin;
-        $user->save();
-        return back();
+		// $user = User::find($id);
+        // $user->is_admin = !$user->is_admin;
+        // $user->save();
+        // return back();
 	}
 
     // UNSECURE - VULNERABILE A SSRF: fetch di URL arbitrari passati dall'utente
