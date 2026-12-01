@@ -86,7 +86,15 @@ class ArticleController extends Controller
 
     public function edit(Article $article)
     {
-        return view('articles.edit',compact('article'));
+        //Controllo sull'accesso (Idea personale)
+        if(Auth::user()->id==$article->user_id)
+            {
+            return view('articles.edit',compact('article'));
+            }
+        else
+            {
+            return redirect()->route('articles.show', $article)->with('message','Not authorized');
+            }
     }
 
     public function update(Request $request, Article $article/*,HtmlFilterService $htmlFilterService*/)
@@ -109,9 +117,9 @@ class ArticleController extends Controller
     public function destroy(Article $article, Request $request)
     {
         // SECURE
-        // if(Auth::id() !== $article->user_id){
-        //     return redirect()->route('articles.show', $article)->with('message','Not authorized');
-        // }
+        if(Auth::id() !== $article->user_id){
+            return redirect()->route('articles.show', $article)->with('message','Not authorized');
+        }
         
         $article->delete();
         
