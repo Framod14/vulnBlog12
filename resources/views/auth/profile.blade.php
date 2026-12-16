@@ -92,15 +92,17 @@
 
         <!-- User Documents -->
         <h2>User Documents</h2>
-        <ul>
-            @forelse ($user->files as $file)
+          <ul>
+            @forelse (optional($user)->files ?? [] as $file)
                 <li>
-                    <a href="{{Storage::url("public/docs/users/$user->id/" . $file->name)}}">{{$file->name}}</a>
+                    <a href="{{ Storage::disk('public')->url("docs/users/{$user->id}/{$file->name}") }}">
+                      {{ $file->name }}
+                    </a>
                 </li>
             @empty
-                <p class="text-muted">no files</p>
+                <li class="text-muted">No files</li>
             @endforelse
-        </ul>
+          </ul>
         <form action="{{route('upload')}}" method="POST" enctype="multipart/form-data">
             @csrf
             <div class="d-flex">

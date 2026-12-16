@@ -75,10 +75,11 @@ class UserController extends Controller
         // calculate hash
 
         // UNSECURE with md5
-        $newImageHash = md5_file($newImage);
+        // $newImageHash = md5_file($newImage);
 
-        // SECURE with sha56
-        // $newImageHash = hash_file('sha256', $newImage);
+        //Patch del 15/12 (cambio algoritmo di ash da md5 a sha256)
+        // SECURE with sha256
+        $newImageHash = hash_file('sha256', $newImage);
     
         // compare hash
         if($newImageHash == $user->avatar){
@@ -106,7 +107,6 @@ class UserController extends Controller
     }
 
     public function upload(Request $request)
-
     {
     
     if(!$user = Auth::user()){

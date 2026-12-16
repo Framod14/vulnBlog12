@@ -33,6 +33,7 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/articles/{article}/delete', [ArticleController::class, 'destroy'])->name('articles.destroy');
     // UNSECURE
     //Route::get('/users/{id}',[UserController::class,'show'])->name('profile');
+
     // SECURE
     Route::get('/profile',[UserController::class,'profile'])->name('profile');
 
@@ -42,11 +43,15 @@ Route::middleware(['auth'])->group(function () {
     Route::post('/users/img/change',[UserController::class,'changeImg'])->name('change.img');
 
     Route::get('/download-privacy', [UserController::class,'download'])->name('download');
+
+    //Route inserita per accedere alla vista "Profile", in maniera temporanea 15/12
+    Route::post('/users/files/upload', [UserController::class, 'upload'])->middleware('auth')->name('upload');
     
     // SECURE
     Route::middleware(['auth'])->prefix('dashboard')->group(function () {
     // UNSECURE
-    // Route::prefix('dashboard')->group(function () {
+    // Route::prefix('dashboard')->group(function ()
+
         Route::get('/', [AdminController::class,'dashboard'])->name('dashboard');
         Route::get('/articles', [AdminController::class,'articles'])->name('admin.articles');
         Route::get('/users', [AdminController::class,'users'])->name('admin.users');

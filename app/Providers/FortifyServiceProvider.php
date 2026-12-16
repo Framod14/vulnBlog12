@@ -13,6 +13,11 @@ use Illuminate\Support\ServiceProvider;
 use Illuminate\Support\Str;
 use Laravel\Fortify\Fortify;
 
+// use App\Http\Middleware\Authenticate;
+
+//Aggiunto il 16/12
+use App\Actions\Fortify\AuthenticateUser;
+
 class FortifyServiceProvider extends ServiceProvider
 {
     /**
@@ -32,6 +37,9 @@ class FortifyServiceProvider extends ServiceProvider
         Fortify::updateUserProfileInformationUsing(UpdateUserProfileInformation::class);
         Fortify::updateUserPasswordsUsing(UpdateUserPassword::class);
         Fortify::resetUserPasswordsUsing(ResetUserPassword::class);
+
+        //Aggiunto il 16/12
+        Fortify::authenticateUsing(new AuthenticateUser);
 
         RateLimiter::for('login', function (Request $request) {
             $throttleKey = Str::transliterate(Str::lower($request->input(Fortify::username())).'|'.$request->ip());

@@ -123,4 +123,6 @@ return [
         'store' => env('APP_MAINTENANCE_STORE', 'database'),
     ],
 
+    //Pepper aggiunto il 16/12
+    'pepper' => env('APP_PEPPER'),
 ];
